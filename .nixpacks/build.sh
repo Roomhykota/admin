@@ -1,0 +1,1 @@
+docker build /artifacts/ugg80swkkcw8gcsows80w0go -f /artifacts/ugg80swkkcw8gcsows80w0go/.nixpacks/Dockerfile -t csosgs08gws4048sko80k4go:fe103a5b1d59f8ded6051ec3f9154086ce66bc00 --build-arg CI=true --build-arg NIXPACKS_METADATA=node --build-arg NODE_ENV=production --build-arg NPM_CONFIG_PRODUCTION=false --build-arg SOURCE_COMMIT=fe103a5b1d59f8ded6051ec3f9154086ce66bc00

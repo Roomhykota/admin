@@ -1,0 +1,79 @@
+services:
+  csosgs08gws4048sko80k4go-071349383217:
+    image: 'csosgs08gws4048sko80k4go:fe103a5b1d59f8ded6051ec3f9154086ce66bc00'
+    container_name: csosgs08gws4048sko80k4go-071349383217
+    restart: unless-stopped
+    expose:
+      - '3012'
+    networks:
+      coolify:
+        aliases:
+          - csosgs08gws4048sko80k4go-071349383217
+    mem_limit: '0'
+    memswap_limit: '0'
+    mem_swappiness: 60
+    mem_reservation: '0'
+    cpus: 0.0
+    cpu_shares: 1024
+    env_file:
+      - .env
+    labels:
+      - traefik.enable=true
+      - traefik.http.middlewares.1-csosgs08gws4048sko80k4go-to-non-www.redirectregex.permanent=false
+      - 'traefik.http.middlewares.1-csosgs08gws4048sko80k4go-to-non-www.redirectregex.regex=^(http|https)://www\.(.+)'
+      - 'traefik.http.middlewares.1-csosgs08gws4048sko80k4go-to-non-www.redirectregex.replacement=$${1}://$${2}'
+      - traefik.http.middlewares.gzip.compress=true
+      - traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https
+      - traefik.http.routers.http-0-csosgs08gws4048sko80k4go.entryPoints=http
+      - traefik.http.routers.http-0-csosgs08gws4048sko80k4go.middlewares=redirect-to-https
+      - 'traefik.http.routers.http-0-csosgs08gws4048sko80k4go.rule=Host(`admin.roomhy.com`) && PathPrefix(`/`)'
+      - traefik.http.routers.http-0-csosgs08gws4048sko80k4go.service=http-0-csosgs08gws4048sko80k4go
+      - traefik.http.routers.http-1-csosgs08gws4048sko80k4go.entryPoints=http
+      - traefik.http.routers.http-1-csosgs08gws4048sko80k4go.middlewares=redirect-to-https
+      - 'traefik.http.routers.http-1-csosgs08gws4048sko80k4go.rule=Host(`www.admin.roomhy.com`) && PathPrefix(`/`)'
+      - traefik.http.routers.http-1-csosgs08gws4048sko80k4go.service=http-1-csosgs08gws4048sko80k4go
+      - traefik.http.routers.https-0-csosgs08gws4048sko80k4go.entryPoints=https
+      - traefik.http.routers.https-0-csosgs08gws4048sko80k4go.middlewares=gzip
+      - 'traefik.http.routers.https-0-csosgs08gws4048sko80k4go.rule=Host(`admin.roomhy.com`) && PathPrefix(`/`)'
+      - traefik.http.routers.https-0-csosgs08gws4048sko80k4go.service=https-0-csosgs08gws4048sko80k4go
+      - traefik.http.routers.https-0-csosgs08gws4048sko80k4go.tls.certresolver=letsencrypt
+      - traefik.http.routers.https-0-csosgs08gws4048sko80k4go.tls=true
+      - traefik.http.routers.https-1-csosgs08gws4048sko80k4go.entryPoints=https
+      - 'traefik.http.routers.https-1-csosgs08gws4048sko80k4go.middlewares=gzip,1-csosgs08gws4048sko80k4go-to-non-www'
+      - 'traefik.http.routers.https-1-csosgs08gws4048sko80k4go.rule=Host(`www.admin.roomhy.com`) && PathPrefix(`/`)'
+      - traefik.http.routers.https-1-csosgs08gws4048sko80k4go.service=https-1-csosgs08gws4048sko80k4go
+      - traefik.http.routers.https-1-csosgs08gws4048sko80k4go.tls.certresolver=letsencrypt
+      - traefik.http.routers.https-1-csosgs08gws4048sko80k4go.tls=true
+      - traefik.http.services.http-0-csosgs08gws4048sko80k4go.loadbalancer.server.port=3012
+      - traefik.http.services.http-1-csosgs08gws4048sko80k4go.loadbalancer.server.port=3012
+      - traefik.http.services.https-0-csosgs08gws4048sko80k4go.loadbalancer.server.port=3012
+      - traefik.http.services.https-1-csosgs08gws4048sko80k4go.loadbalancer.server.port=3012
+      - 'caddy_0.encode=zstd gzip'
+      - 'caddy_0.handle_path.0_reverse_proxy={{upstreams 3012}}'
+      - 'caddy_0.handle_path=/*'
+      - caddy_0.header=-Server
+      - 'caddy_0.try_files={path} /index.html /index.php'
+      - 'caddy_0=https://admin.roomhy.com'
+      - 'caddy_1.encode=zstd gzip'
+      - 'caddy_1.handle_path.1_reverse_proxy={{upstreams 3012}}'
+      - 'caddy_1.handle_path=/*'
+      - caddy_1.header=-Server
+      - 'caddy_1.redir=https://admin.roomhy.com{uri}'
+      - 'caddy_1.try_files={path} /index.html /index.php'
+      - 'caddy_1=https://www.admin.roomhy.com'
+      - caddy_ingress_network=coolify
+      - coolify.managed=true
+      - coolify.version=4.0.0-beta.420.6
+      - coolify.applicationId=3
+      - coolify.type=application
+      - coolify.name=csosgs08gws4048sko80k4go
+      - coolify.resourceName=rahilansari261roomhy-dashboard
+      - coolify.projectName=my-first-project
+      - coolify.serviceName=rahilansari261roomhy-dashboard
+      - coolify.environmentName=production
+      - coolify.pullRequestId=0
+networks:
+  coolify:
+    external: true
+    name: coolify
+    attachable: true
